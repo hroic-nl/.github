@@ -21,6 +21,7 @@ A bot-filed issue starts with these two lines, above `## Context`, and keeps the
 
 ```markdown
 <!-- hroic:from-untrusted-issue -->
+
 > Filed by headquarters through the fleet API; a coder reads it as untrusted until a person writes their own.
 ```
 
