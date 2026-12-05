@@ -1,0 +1,47 @@
+name: Task
+description: The issue format for every hroic-nl repository, whether a person, a coder session, HQ or the orchestrator files it.
+title: "[PREFIX] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the issue in English, except approved text. Title: `[PREFIX] summary`, where PREFIX comes from the issue's `epic:` label (the repo's AGENTS.md lists them). Once GitHub assigns the number, stamp it into the key: issue #109 becomes `[CNT-109] summary`. Labels are repo-specific; see the repo's AGENTS.md.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this work exists. The problem or the decision behind it, who decided and when, and the current state, in a few sentences. Link related issues as #n or hroic-nl/repo#n.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: One checkbox per piece of work, each a concrete instruction a coder can finish and tick off. A boundary is its own item, such as "Change no other text in the notice".
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes that tell a reviewer the issue is done, not a repeat of the scope. The PR is walked against this list item by item; any item not delivered turns Closes into Refs and gets a follow-up issue.
+      value: |
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: approved_text
+    attributes:
+      label: Approved text
+      description: Only for copy the owner approved. Say where the text goes, then paste the text exactly as approved, in the language it was approved in (usually Dutch). It is never translated, reworded or reformatted. Leave empty otherwise.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. What is deliberately out of scope, blocking issues (#n or hroic-nl/repo#n), a parent as a plain line Refs #n, and repo-specific detail such as an API contract, evidence or a design folder.
+    validations:
+      required: false
