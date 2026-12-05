@@ -1,0 +1,5 @@
+# ticket-keys.yml decides the ticket keys of every hroic-nl repository, and the issue form is the
+# contract every issue is rendered from; the owner reviews every change to them.
+/ticket-keys.yml @stixx
+/.github/ISSUE_TEMPLATE/task.yml @stixx
+/.github/CODEOWNERS @stixx
