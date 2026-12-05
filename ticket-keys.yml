@@ -4,12 +4,17 @@
 epics:
   accessibility: ACC
   administration: ADM
+  agent-marketplace: ORC
   analytics: ANL
+  applications: APP
   automation: AUT
   billing: BIL
+  bootstrap: BTS
+  ci: CI
   communication: CMN
   compliance: COM
   content: CNT
+  databases: DB
   deployment: DEP
   documents: DOC
   expenses: EXP
@@ -20,15 +25,21 @@ epics:
   learning: LRN
   leave: LVE
   marketing: MKT
+  monitoring-agents: ORC
+  multi-agent-coordination: ORC
+  networking: NET
   notifications: NTF
+  observability: OBS
   offboarding: "OFF" # quoted: YAML 1.1 parsers read a bare OFF as false
   onboarding: ONB
+  orchestrator-foundations: ORC
   organization: ORG
   pages: PAG
   payroll: PAY
   performance: PRF
   platform: PLT
   recruitment: REC
+  secrets: SEC
   selfservice: SLF
   seo: SEO
   tasks: TSK
