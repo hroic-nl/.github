@@ -1,6 +1,21 @@
-# .github
+# hroic-nl/.github
 
-Organisation-wide community health files for hroic-nl. GitHub applies them to every hroic-nl repository that has no file of its own.
+[![Validate](https://github.com/hroic-nl/.github/actions/workflows/validate.yml/badge.svg)](https://github.com/hroic-nl/.github/actions/workflows/validate.yml)
+
+Organisation-wide community health files and shared conventions for [Hroic](https://www.hroic.nl). GitHub applies them to every hroic-nl repository that has no file of its own.
+
+## Contents
+
+| File | Purpose |
+| ---- | ------- |
+| [`profile/README.md`](profile/README.md) | The public profile shown on [github.com/hroic-nl](https://github.com/hroic-nl). |
+| [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml) | The one issue form for every repository (see [Issue format](#issue-format)). |
+| [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Turns off blank issues and links to security reporting and support. |
+| [`.github/pull_request_template.md`](.github/pull_request_template.md) | The default pull request description for repositories without their own. |
+| [`ticket-keys.yml`](ticket-keys.yml) | Epic label slug → ticket key prefix for every repository. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How the team works with issues and pull requests across hroic-nl. |
+| [`SECURITY.md`](SECURITY.md) | How to report a vulnerability privately. |
+| [`SUPPORT.md`](SUPPORT.md) | Where to go for help. |
 
 ## What the orchestrator reads
 
@@ -35,3 +50,7 @@ A bot-filed issue starts with these two lines and keeps them in every later edit
 Prefixes, labels and title extras (such as a conventional-commit `type(scope):`) are repo-specific and live in each repository's `AGENTS.md`.
 
 The orchestrator looks for a repository's own `.github/ISSUE_TEMPLATE/task.yml` first, and GitHub replaces this template entirely for a repository that has any template of its own. So don't add one to a repository unless it needs something this form lacks.
+
+## License
+
+Hroic is proprietary software. This repository is public only so GitHub can apply its files across the organisation; it is not open source, and no license is granted to use, copy or modify its contents. Copyright © Hroic. All rights reserved.
