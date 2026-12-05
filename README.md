@@ -15,6 +15,7 @@ Looking to report a security issue? See [SECURITY.md](SECURITY.md).
 | [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Turns off blank issues and links to security reporting and support. | yes |
 | [`.github/pull_request_template.md`](.github/pull_request_template.md) | The default pull request description for repositories without their own. | yes |
 | [`ticket-keys.yml`](ticket-keys.yml) | Epic label slug → ticket key prefix for every repository (see [Ticket keys](#ticket-keys)). | no |
+| [`.github/CODEOWNERS`](.github/CODEOWNERS) | Requests the maintainers' review on changes to `ticket-keys.yml` and the issue form. | no |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How the team works with issues and pull requests across hroic-nl. | yes |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability privately. | yes |
 | [`SUPPORT.md`](SUPPORT.md) | Where to go for help. | yes |
