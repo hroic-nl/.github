@@ -1,0 +1,42 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    name: YAML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Lint YAML
+        run: yamllint --strict .
+
+      - name: Check ticket keys
+        shell: python
+        run: |
+          import re, sys, yaml
+
+          epics = yaml.safe_load(open("ticket-keys.yml"))["epics"]
+          errors = []
+          for slug, prefix in epics.items():
+              if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(slug)):
+                  errors.append(f"{slug}: slug must be lowercase kebab-case")
+              if not isinstance(prefix, str):
+                  errors.append(f"{slug}: prefix parsed as {prefix!r}; quote it")
+              elif not re.fullmatch(r"[A-Z][A-Z0-9]*", prefix):
+                  errors.append(f"{slug}: prefix {prefix!r} must be uppercase letters and digits")
+          if list(epics) != sorted(epics):
+              errors.append("epics must be sorted alphabetically by slug")
+          for error in errors:
+              print(f"::error file=ticket-keys.yml::{error}")
+          sys.exit(1 if errors else 0)
