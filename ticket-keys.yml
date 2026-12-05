@@ -1,0 +1,36 @@
+# Epic label slug → ticket key prefix, for every repo in hroic-nl. The key is <PREFIX>-<issue number>.
+# A repo uses an epic when it has the label epic:<slug>; a new epic needs a line here and that label in the repo.
+# A repo may override a slug in its own .github/ticket-keys.yml, only for a genuine clash.
+epics:
+  administration: ADM
+  analytics: ANL
+  automation: AUT
+  billing: BIL
+  communication: CMN
+  compliance: COM
+  content: CNT
+  deployment: DEP
+  documents: DOC
+  expenses: EXP
+  identity: IDN
+  infra: INFRA
+  integrations: INT
+  launch: LAUNCH
+  learning: LRN
+  leave: LVE
+  marketing: MKT
+  notifications: NTF
+  offboarding: "OFF" # quoted: YAML 1.1 parsers read a bare OFF as false
+  onboarding: ONB
+  organization: ORG
+  pages: PAG
+  payroll: PAY
+  performance: PRF
+  platform: PLT
+  recruitment: REC
+  selfservice: SLF
+  seo: SEO
+  tasks: TSK
+  timetracking: TRK
+  workflow: WFL
+  workforce: WRK
