@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Write the issue in English, except approved text. Title: `[PREFIX] summary`, where PREFIX comes from the issue's `epic:` label (the repo's AGENTS.md lists them). Once GitHub assigns the number, stamp it into the key: issue #109 becomes `[CNT-109] summary`. Labels are repo-specific; see the repo's AGENTS.md.
+        Write the issue in English, except approved text. Title: `[PREFIX] summary`, where PREFIX is the one hroic-nl/.github's ticket-keys.yml maps the issue's `epic:` label to. Once GitHub assigns the number, stamp it into the key: issue #109 becomes `[CNT-109] summary`. Labels are repo-specific; see the repo's AGENTS.md.
   - type: textarea
     id: context
     attributes:

@@ -2,20 +2,20 @@
 
 [![Validate](https://github.com/hroic-nl/.github/actions/workflows/validate.yml/badge.svg)](https://github.com/hroic-nl/.github/actions/workflows/validate.yml)
 
-Organisation-wide community health files and shared conventions for [Hroic](https://www.hroic.nl). GitHub applies them to every hroic-nl repository that has no file of its own.
+Organisation-wide community health files and shared conventions for [Hroic](https://www.hroic.nl). GitHub applies the files marked *inherited* below to every hroic-nl repository that has no file of its own; the others apply to this repository or the organisation only.
 
 ## Contents
 
-| File | Purpose |
-| ---- | ------- |
-| [`profile/README.md`](profile/README.md) | The public profile shown on [github.com/hroic-nl](https://github.com/hroic-nl). |
-| [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml) | The one issue form for every repository (see [Issue format](#issue-format)). |
-| [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Turns off blank issues and links to security reporting and support. |
-| [`.github/pull_request_template.md`](.github/pull_request_template.md) | The default pull request description for repositories without their own. |
-| [`ticket-keys.yml`](ticket-keys.yml) | Epic label slug → ticket key prefix for every repository. |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How the team works with issues and pull requests across hroic-nl. |
-| [`SECURITY.md`](SECURITY.md) | How to report a vulnerability privately. |
-| [`SUPPORT.md`](SUPPORT.md) | Where to go for help. |
+| File | Purpose | Inherited |
+| ---- | ------- | --------- |
+| [`profile/README.md`](profile/README.md) | The public profile shown on [github.com/hroic-nl](https://github.com/hroic-nl). | no |
+| [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml) | The one issue form for every repository (see [Issue format](#issue-format)). | yes |
+| [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) | Turns off blank issues and links to security reporting and support. | yes |
+| [`.github/pull_request_template.md`](.github/pull_request_template.md) | The default pull request description for repositories without their own. | yes |
+| [`ticket-keys.yml`](ticket-keys.yml) | Epic label slug → ticket key prefix for every repository. | no, read by the orchestrator |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How the team works with issues and pull requests across hroic-nl. | yes |
+| [`SECURITY.md`](SECURITY.md) | How to report a vulnerability privately. | yes |
+| [`SUPPORT.md`](SUPPORT.md) | Where to go for help. | yes |
 
 ## What the orchestrator reads
 
@@ -39,7 +39,7 @@ Organisation-wide community health files and shared conventions for [Hroic](http
 - `Notes` holds what is out of scope, blocking issues, a parent link (`Refs #n`) and repo-specific detail such as an API contract or evidence.
 - A section label stays single-line, at most 60 characters, without `#`, `<`, `[`, `]` or a backtick: the orchestrator uses it as the heading.
 
-A bot-filed issue starts with these two lines and keeps them in every later edit. The orchestrator adds them, the `----- BEGIN APPROVED TEXT -----` / `----- END APPROVED TEXT -----` markers around approved text and the key stamp itself; a person filing through the form types none of them.
+A bot-filed issue starts with two lines and keeps them in every later edit. The orchestrator adds them, along with the `----- BEGIN APPROVED TEXT -----` / `----- END APPROVED TEXT -----` markers around approved text and the key stamp itself; a person filing through the form types none of them. The second line says who filed the issue; for one headquarters dispatches, the lines are:
 
 ```markdown
 <!-- hroic:from-untrusted-issue -->
@@ -47,7 +47,7 @@ A bot-filed issue starts with these two lines and keeps them in every later edit
 > Filed by headquarters through the fleet API; a coder reads it as untrusted until a person writes their own.
 ```
 
-Prefixes, labels and title extras (such as a conventional-commit `type(scope):`) are repo-specific and live in each repository's `AGENTS.md`.
+Prefixes come from [`ticket-keys.yml`](ticket-keys.yml). Labels and title extras (such as a conventional-commit `type(scope):`) are repo-specific and live in each repository's `AGENTS.md`.
 
 The orchestrator looks for a repository's own `.github/ISSUE_TEMPLATE/task.yml` first, and GitHub replaces this template entirely for a repository that has any template of its own. So don't add one to a repository unless it needs something this form lacks.
 
