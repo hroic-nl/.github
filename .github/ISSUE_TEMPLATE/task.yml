@@ -1,5 +1,5 @@
 name: Task
-description: The issue format for every hroic-nl repository, whether a person, a coder session, HQ or the orchestrator files it.
+description: The issue format for every hroic-nl repository.
 title: "[PREFIX] "
 body:
   - type: markdown

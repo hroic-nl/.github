@@ -22,8 +22,9 @@ These conventions apply to every hroic-nl repository. A repository's own `AGENTS
 
 ## Changing this repository
 
-The files here apply to every hroic-nl repository and the orchestrator reads some of them, so treat them as a contract:
+The files here apply to every hroic-nl repository and our internal tooling reads the Task form and `ticket-keys.yml`, so treat them as a contract:
 
-- Changing the ids, order or labels in the Task form changes how the orchestrator renders issues. Update the [README](README.md#issue-format) in the same pull request.
+- Keep the Task form's ids, order and labels stable; changing them changes how issues are rendered. Update the [README](README.md#issue-format) in the same pull request.
+- A section label stays single-line, at most 60 characters, without `#`, `<`, `[`, `]` or a backtick, because it is used as a heading.
 - Adding an epic means adding a line to [`ticket-keys.yml`](ticket-keys.yml) and creating the `epic:<slug>` label in the repository that uses it.
 - CI validates every YAML file; run `yamllint .` locally before you push.
