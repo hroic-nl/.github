@@ -2,6 +2,7 @@
 # A repo uses an epic when it has the label epic:<slug>; a new epic needs a line here and that label in the repo.
 # A repo may override a slug in its own .github/ticket-keys.yml, only for a genuine clash.
 epics:
+  accessibility: ACC
   administration: ADM
   analytics: ANL
   automation: AUT
