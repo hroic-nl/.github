@@ -2,6 +2,11 @@
 
 Organisation-wide community health files for hroic-nl. GitHub applies them to every hroic-nl repository that has no file of its own.
 
+## What the orchestrator reads
+
+- [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml): the issue format it renders dispatched issues from (below).
+- [`ticket-keys.yml`](ticket-keys.yml): the epic label slug → ticket key prefix map for every hroic-nl repo, one prefix per epic. A repo uses an epic when it has the `epic:<slug>` label; a new epic needs a line here and that label in the repo. A repo's own `.github/ticket-keys.yml` overrides a slug only for a genuine clash. Quote a prefix that YAML 1.1 reads as a boolean, such as `"OFF"` or `"ON"`.
+
 ## Issue format
 
 [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml) is the one issue format for every repository, as a GitHub issue form. People file through it on GitHub; the orchestrator reads it to render the issues it dispatches, so its ids, labels and order are a contract.
